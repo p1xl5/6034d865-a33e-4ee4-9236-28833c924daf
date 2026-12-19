@@ -33,7 +33,13 @@ const daten = { modell, farben: stein.farben, fahrt: stein.fahrt };
         <div class:list={['standbild', { eigen: freisteller }]} data-standbild>
           <Image src={freisteller ?? standbild} alt={`Der Stein ${stein.modell}`} widths={[700, 1200]} sizes="100vh" loading="eager" />
         </div>
-        <p class="marke">Dobel <span>Haut-Plateau</span></p>
+        <p class="marke">Dobel <button type="button" popovertarget="haut-plateau">Haut-Plateau</button></p>
+        <aside class="hinweis" id="haut-plateau" popover aria-labelledby="haut-plateau-titel">
+          <h2 id="haut-plateau-titel">Haut-Plateau</h2>
+          <p>Französisch für Hochplateau. Gesprochen „o-plato“, das H und das erste t liegen nur dabei.</p>
+          <p>In der Schweiz heißt feine Uhrmacherei Haute Horlogerie und kostet entsprechend. Bei uns ist nur die Herkunft hoch, rund 700 Meter.</p>
+          <button type="button" popovertarget="haut-plateau" popovertargetaction="hide">Schließen</button>
+        </aside>
         <div class="szene auftakt" data-szene>
           <h1>{stein.modell}</h1>
           <p>{stein.auftakt}</p>

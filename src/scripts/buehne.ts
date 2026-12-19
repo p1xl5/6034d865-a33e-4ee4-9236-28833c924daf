@@ -89,7 +89,11 @@ if (buehne) {
       // Standbild oder eigenes Foto: gleiche Kamera, nur flach
       bild.style.transform = `translate3d(${a.x * 50}%, ${-a.y * 50}%, 0) scale(${a.zoom})`;
     }
-    if (marke) marke.style.opacity = String(1 - range(weich, 0.11, 0.16));
+    if (marke) {
+      const o = 1 - range(weich, 0.11, 0.16);
+      marke.style.opacity = String(o);
+      marke.style.visibility = o > 0 ? 'visible' : 'hidden'; // unsichtbar heißt auch nicht antippbar
+    }
     texte.forEach((el, i) => {
       const [an, ab] = FENSTER[i];
       const ein = smooth(range(weich, an, an + 0.05)), aus = smooth(range(weich, ab - 0.05, ab));

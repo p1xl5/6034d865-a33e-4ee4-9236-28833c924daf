@@ -33,7 +33,25 @@ canvas { display: none; }
   position: absolute; top: calc(env(safe-area-inset-top) + 22px); left: var(--rand);
   font: 400 19px/1 var(--stein); letter-spacing: 0;
 }
-.marke span { opacity: 0.75; }
+.marke button, .hinweis button {
+  font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; cursor: pointer;
+  padding: 14px 10px; margin: -14px -10px; /* große Tippfläche, gleiche Optik */
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.28em;
+}
+.marke button { margin-left: -6px; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); }
+.marke button:hover, .hinweis button:hover { text-decoration-thickness: 2px; }
+.marke button:focus-visible, .hinweis button:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+
+/* Erklärung zu „Haut-Plateau“, öffnet sich beim Antippen */
+.hinweis {
+  position: fixed; inset: calc(env(safe-area-inset-top) + 62px) auto auto var(--rand);
+  width: min(25rem, 100vw - 2 * var(--rand)); max-height: calc(100svh - 90px); overflow: auto;
+  padding: 26px 26px 24px; border: 0; background: var(--text); color: var(--grund);
+}
+.hinweis h2 { font-size: 34px; }
+.hinweis p { margin-top: 0.9em; }
+.hinweis button { display: block; margin: 8px -10px -14px; }
+@supports not selector(:popover-open) { .hinweis { display: none; } }
 .szene {
   position: absolute; left: var(--rand); right: var(--rand);
   bottom: calc(env(safe-area-inset-bottom) + 7svh); max-width: 30rem;
