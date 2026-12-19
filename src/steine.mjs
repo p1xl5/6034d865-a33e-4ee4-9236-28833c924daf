@@ -4,6 +4,7 @@
 // ordner  Fotos kommen nach src/assets/steine/<ordner>/ (siehe README).
 // fahrt   Kamera und Licht entlang des Scrollwegs (0 bis 1), Werte siehe Ansicht in src/scripts/stein.ts
 // anrede  Wie Timo die Person nennt (Gruß, Seitentitel, Karte). Ohne Angabe gilt der Name.
+// karte   Satz und Ansicht des Steins auf der gedruckten QR-Karte
 // farben  grund = Seitenfarbe, text = Schrift, licht = Farbe der Sonne
 
 const ALTER = 'rund 250 Millionen Jahre';
@@ -26,6 +27,11 @@ export const steine = [
       [0.78, { drehY: -196, drehX: 8, zoom: 1.05, zielX: 0, zielY: 0, zielZ: 0, x: 0.32, lichtAz: 48, lichtEl: 30, umgebung: 0.45 }],
       [1, { drehY: -216, drehX: 12, lichtAz: 66, lichtEl: 22, umgebung: 0.4 }],
     ],
+    karte: {
+      muster: 7, // QR-Schreibweise, die sich im Test am besten lesen ließ
+      satz: 'Ein Stein mit Perle.',
+      ansicht: { drehY: -86, drehX: 6, drehZ: 0, zoom: 2.7, zielX: 0.92, zielY: 0.45, zielZ: 0.06, x: 0.36, y: 0.36, lichtAz: -30, lichtEl: 36, umgebung: 0.5 },
+    },
     auftakt: 'Griechisch pétra, der Fels. Sie heißen seit jeher wie das Produkt.',
     szenen: [
       { titel: 'Aufgehoben', text: 'Und nicht wieder hingelegt. Strenger wird bei uns nicht ausgewählt.' },
@@ -78,6 +84,11 @@ export const steine = [
       [0.78, { drehY: 172, drehX: 4, drehZ: 0, zoom: 1.05, zielX: 0, zielY: 0, x: 0.32, lichtAz: 78, lichtEl: 14, umgebung: 0.08 }],
       [1, { drehY: 196, drehX: 6, lichtAz: 126, lichtEl: 12, umgebung: 0.03 }],
     ],
+    karte: {
+      muster: 3, // QR-Schreibweise, die sich im Test am besten lesen ließ
+      satz: 'Rückseite siehe Stein.',
+      ansicht: { drehY: 186, drehX: 5, drehZ: 0, zoom: 0.8, x: 0.12, y: 0.33, lichtAz: 108, lichtEl: 14, umgebung: 0.1 },
+    },
     auftakt: 'Sie sehen ihn immer nur von einer Seite.',
     szenen: [
       { titel: 'Die beleuchtete Seite', text: 'Wird gern gezeigt. Zur anderen kommen wir noch.' },
@@ -129,6 +140,11 @@ export const steine = [
       [0.78, { drehY: 188, drehX: 6, zoom: 1.05, zielX: 0, zielY: 0, zielZ: 0, x: 0.32, lichtAz: 66, lichtEl: 28, umgebung: 0.45 }],
       [1, { drehY: 214, drehX: 8, lichtAz: 84, lichtEl: 18, umgebung: 0.36 }],
     ],
+    karte: {
+      muster: 7, // QR-Schreibweise, die sich im Test am besten lesen ließ
+      satz: 'Erste Reihe,\nmit Rückenlehne.',
+      ansicht: { drehY: 62, drehX: 10, drehZ: 0, zoom: 0.66, x: 0, y: 0.32, lichtAz: 30, lichtEl: 46, umgebung: 0.6 },
+    },
     auftakt: 'Seit 250 Millionen Jahren in erster Reihe auf dem Hochplateau.',
     szenen: [
       { titel: 'Über dem Nebel', text: 'Das Rheintal lag oft darunter. Der Stein lag darüber und hat nichts gesagt.' },
@@ -179,6 +195,11 @@ export const steine = [
       [0.78, { drehY: -170, drehX: 6, drehZ: 0, zoom: 1.05, zielX: 0, zielY: 0, x: 0.32, lichtAz: 70, lichtEl: 18, umgebung: 0.25 }],
       [1, { drehY: -196, drehX: 8, lichtAz: 84, lichtEl: 14, umgebung: 0.2 }],
     ],
+    karte: {
+      muster: 7, // QR-Schreibweise, die sich im Test am besten lesen ließ
+      satz: 'Seite A liegt oben.\nMeistens.',
+      ansicht: { drehY: -26, drehX: 10, drehZ: 4, zoom: 0.81, x: 0.26, y: 0.335, lichtAz: -62, lichtEl: 28, umgebung: 0.35 },
+    },
     auftakt: 'Zwei Seiten, 17 Zentimeter. Das längste Modell der Reihe.',
     szenen: [
       { titel: 'Seite A', text: 'Läuft ohne Strom, Nadel und Abonnement.' },

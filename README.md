@@ -18,8 +18,8 @@ Jeder Stein ist aus seinen Fotos gerechnet. Das Ergebnis liegt in `src/assets/st
 in `src/steine.mjs` unter `fahrt`. Die Originalfotos und das Rechenskript liegen in `vorlagen/`. Der
 Ordner bleibt lokal und wird nicht mit hochgeladen.
 
-Nach Änderungen am Modell oder am Anfang der Fahrt die Standbilder neu erzeugen, während `npm run dev`
-läuft: `node scripts/standbilder.mjs http://localhost:4321`
+Nach Änderungen am Modell, am Anfang der Fahrt oder an `karte` die Bilder neu erzeugen, während
+`npm run dev` läuft, danach `npm run karten`: `node scripts/standbilder.mjs http://localhost:4321`
 
 ## Fotos ergänzen
 
