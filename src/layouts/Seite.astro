@@ -1,0 +1,21 @@
+---
+import '@fontsource/marcellus/400.css';
+import '@fontsource-variable/albert-sans/wght.css';
+import '../styles/seite.css';
+interface Props { titel: string; grund: string; text: string }
+const { titel, grund, text } = Astro.props;
+---
+<!doctype html>
+<html lang="de" style={`--grund:${grund};--text:${text}`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titel}</title>
+    <meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content={grund} />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 20 9 10l9-4 8 6 2 9-8 6-11-1z' fill='%23a65540'/%3E%3C/svg%3E" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body><slot /></body>
+</html>

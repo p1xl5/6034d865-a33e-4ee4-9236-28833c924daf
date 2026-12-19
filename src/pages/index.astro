@@ -1,0 +1,29 @@
+---
+import Nichts from '../components/Nichts.astro';
+import Seite from '../layouts/Seite.astro';
+import { steine } from '../steine.mjs';
+
+// Die Übersicht gibt es nur mit "npm run dev". Im Build bleibt die Startseite stumm.
+const dev = import.meta.env.DEV;
+const basis = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+{dev ? (
+  <Seite titel="Debug – alle Steine" grund="#2a2f31" text="#d5dad9">
+    <main class="debug">
+      <h1>Alle Steine</h1>
+      <p>Nur im Dev-Modus sichtbar. Veröffentlicht steht hier „Hier liegt kein Stein.“</p>
+      <ul>
+        {steine.map((s) => (
+          <li>
+            <a href={`${basis}/${s.id}/`} style={`background:${s.farben.grund};color:${s.farben.text}`}>
+              <strong>{s.modell}</strong>
+              <span>für {s.name}</span>
+              <code>{new URL(`${basis}/${s.id}/`, Astro.site).href}</code>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p><a href={`${basis}/404/`}>Startseite und Fehlerseite, wie sie veröffentlicht aussehen</a></p>
+    </main>
+  </Seite>
+) : <Nichts />}

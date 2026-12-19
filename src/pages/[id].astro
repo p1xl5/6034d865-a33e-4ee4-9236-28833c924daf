@@ -1,0 +1,95 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Seite from '../layouts/Seite.astro';
+import { steine } from '../steine.mjs';
+
+export function getStaticPaths() {
+  return steine.map((stein) => ({ params: { id: stein.id }, props: { stein } }));
+}
+const { stein } = Astro.props;
+
+// Eigene Bilder: "stein.png" ersetzt das 3D-Modell, alle anderen werden zur Fotostrecke.
+const alle = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/steine/*/*.{png,jpg,jpeg,webp,avif,PNG,JPG,JPEG}', { eager: true });
+const eigene = Object.entries(alle)
+  .filter(([pfad]) => pfad.includes(`/steine/${stein.ordner}/`))
+  .map(([pfad, m]) => ({ name: pfad.split('/').pop()!.toLowerCase(), bild: m.default }));
+const freisteller = eigene.find((b) => /^stein\./.test(b.name))?.bild;
+const standbild = eigene.find((b) => b.name === 'standbild.webp')!.bild;
+const fotos = eigene.filter((b) => !/^(stein|standbild)\./.test(b.name));
+
+// 3D-Modell aus den Fotos (siehe vorlagen/backen.py)
+const teile = import.meta.glob<string>('../assets/steine/*/modell/*', { eager: true, query: '?url&no-inline', import: 'default' });
+const teil = (datei: string) => teile[`../assets/steine/${stein.ordner}/modell/${datei}`];
+const modell = { netz: teil('modell.bin'), vorne: teil('vorne.webp'), hinten: teil('hinten.webp'), rand: teil('rand.webp') };
+const daten = { modell, farben: stein.farben, fahrt: stein.fahrt };
+---
+<Seite titel={`${stein.modell} – für ${(stein.anrede ?? stein.name)}`} grund={stein.farben.grund} text={stein.farben.text}>
+  <main>
+    <section class="buehne" data-buehne={JSON.stringify(daten)}>
+      <div class="pin">
+        {!freisteller && <canvas aria-hidden="true"></canvas>}
+        <div class:list={['standbild', { eigen: freisteller }]} data-standbild>
+          <Image src={freisteller ?? standbild} alt={`Der Stein ${stein.modell}`} widths={[700, 1200]} sizes="100vh" loading="eager" />
+        </div>
+        <p class="marke">Dobel <span>Haut-Plateau</span></p>
+        <div class="szene auftakt" data-szene>
+          <h1>{stein.modell}</h1>
+          <p>{stein.auftakt}</p>
+        </div>
+        {stein.szenen.map((s) => (
+          <div class="szene" data-szene>
+            <h2>{s.titel}</h2>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {fotos.length > 0 && (
+      <section class="fotos">
+        {fotos.map((f) => (
+          <Image src={f.bild} alt={`Foto von ${stein.modell}`} widths={[600, 1200, 2000]} sizes="100vw" />
+        ))}
+      </section>
+    )}
+
+    {stein.kapitel.map((k, i) => (
+      <>
+        {stein.versuch && i === 0 && (
+          <div class="versuch" data-versuch aria-hidden="true">
+            <div class="strahl" data-strahl></div>
+            <Image src={freisteller ?? standbild} alt="" widths={[700]} sizes="420px" />
+          </div>
+        )}
+        <section class="kapitel">
+          <h2>{k.titel}</h2>
+          <div>{k.absaetze.map((a) => <p>{a}</p>)}</div>
+        </section>
+      </>
+    ))}
+
+    <section class="daten">
+      <h2>Technische Daten</h2>
+      <dl>
+        {stein.daten.map(([was, wert]) => (<div><dt>{was}</dt><dd>{wert}</dd></div>))}
+        <div><dt>Preis</dt><dd>auf Anfrage. Anfragen werden nicht beantwortet.</dd></div>
+      </dl>
+    </section>
+
+    <section class="kapitel">
+      <h2>Pflege und Garantie</h2>
+      <div>
+        <p>{stein.pflege}</p>
+        <p>Die Garantie beträgt 250 Millionen Jahre und ist kürzlich abgelaufen.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Frohe Weihnachten, {(stein.anrede ?? stein.name)}.<br />Timo</p>
+    <div class="zeile"><span data-passend aria-hidden="true">{stein.modell}</span></div>
+  </footer>
+  <script>import '../scripts/buehne';</script>
+</Seite>

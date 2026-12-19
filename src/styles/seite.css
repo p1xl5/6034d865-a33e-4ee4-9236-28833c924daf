@@ -1,0 +1,104 @@
+:root {
+  --schrift: 'Albert Sans Variable', system-ui, sans-serif;
+  --stein: 'Marcellus', 'Times New Roman', serif; /* nach gemeißelten Inschriften gezeichnet */
+  --rand: clamp(20px, 5vw, 80px);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { background: var(--grund); -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
+body {
+  background: var(--grund); color: var(--text);
+  font: 400 clamp(17px, 1.25vw, 20px)/1.55 var(--schrift);
+  letter-spacing: -0.005em; -webkit-font-smoothing: antialiased;
+}
+h1, h2 { font-family: var(--stein); font-weight: 400; line-height: 1; letter-spacing: -0.025em; text-wrap: balance; }
+p { text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+
+/* Bühne */
+.buehne { position: relative; height: 560svh; }
+.pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+canvas, .standbild { position: absolute; inset: 0; width: 100%; height: 100%; }
+canvas { display: none; }
+.hat-webgl canvas { display: block; }
+.hat-webgl .standbild:not(.eigen) { display: none; }
+.standbild { display: grid; place-items: center; }
+.standbild img { width: min(92vw, 78svh); height: min(92vw, 78svh); object-fit: contain; }
+.pin::after { /* hält den Text in der Nahaufnahme lesbar */
+  content: ''; position: absolute; inset: auto 0 0; height: 46svh; pointer-events: none;
+  background: linear-gradient(to top, var(--grund) 58%, transparent);
+}
+.szene, .marke { z-index: 1; }
+.marke {
+  position: absolute; top: calc(env(safe-area-inset-top) + 22px); left: var(--rand);
+  font: 400 19px/1 var(--stein); letter-spacing: 0;
+}
+.marke span { opacity: 0.75; }
+.szene {
+  position: absolute; left: var(--rand); right: var(--rand);
+  bottom: calc(env(safe-area-inset-bottom) + 7svh); max-width: 30rem;
+}
+.szene h2 { font-size: clamp(38px, 5vw, 76px); }
+.szene p { margin-top: 0.8em; max-width: 25em; }
+.js .szene:not(.auftakt) { opacity: 0; visibility: hidden; }
+.auftakt { max-width: none; }
+.auftakt h1 { font-size: clamp(48px, 17.5vw, 88px); line-height: 0.86; letter-spacing: -0.045em; margin-left: -0.04em; }
+.auftakt p { margin-top: 1.5em; }
+
+@media (min-aspect-ratio: 1/1) {
+  .pin::after { content: none; }
+  .auftakt h1 { font-size: min(15.5vw, 30svh, 250px); }
+  .auftakt p { margin-top: 2.6em; }
+  .szene.auftakt { bottom: 5svh; }
+  .szene:not(.auftakt) { bottom: auto; top: 50%; translate: 0 -50%; max-width: min(30rem, 38vw); }
+  .szene:nth-of-type(4) { left: auto; right: var(--rand); }
+}
+
+/* Ohne JavaScript: alles untereinander */
+html:not(.js) .buehne { height: auto; }
+html:not(.js) .pin { position: relative; height: auto; padding: 90px var(--rand) 40px; }
+html:not(.js) .standbild, html:not(.js) .szene { position: static; translate: none; height: auto; margin-bottom: 48px; }
+
+/* Text */
+.kapitel, .daten { padding: clamp(72px, 11vw, 170px) var(--rand) 0; }
+.kapitel h2, .daten h2 { font-size: clamp(42px, 6.4vw, 104px); }
+.kapitel > div { margin-top: clamp(22px, 3vw, 44px); max-width: 33em; font-size: clamp(18px, 1.55vw, 24px); }
+.kapitel p + p { margin-top: 1em; }
+.fotos { display: grid; gap: 10px; padding-top: 10px; }
+.fotos img { width: 100%; }
+
+.daten dl { margin-top: clamp(24px, 3.5vw, 56px); }
+.daten dl > div {
+  display: grid; grid-template-columns: minmax(8.2em, 2fr) 3fr; gap: 16px; align-items: baseline;
+  padding: 15px 0; border-top: 1px solid color-mix(in srgb, var(--text) 28%, transparent);
+}
+.daten dt { opacity: 0.8; }
+.daten dd { font: 400 clamp(20px, 2.2vw, 34px)/1.2 var(--stein); }
+
+/* Lichtstrahl */
+.versuch { position: relative; height: clamp(400px, 46vw, 640px); margin-top: clamp(60px, 9vw, 130px); }
+.versuch img { position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: 100%; width: auto; max-width: none; filter: brightness(0.6); }
+.strahl {
+  position: absolute; left: 0; top: 56%; width: 50%; height: 2px; rotate: -7deg;
+  background: #fff; transform-origin: 0 50%;
+}
+
+footer { padding: clamp(90px, 13vw, 200px) 0 0; }
+footer p { padding: 0 var(--rand); font: 400 clamp(26px, 3vw, 46px)/1.25 var(--stein); }
+.zeile { padding: clamp(50px, 8vw, 120px) var(--rand) calc(env(safe-area-inset-bottom) + 24px); overflow: hidden; }
+.zeile span { display: inline-block; white-space: nowrap; font-family: var(--stein); line-height: 1.2; letter-spacing: -0.045em; }
+
+.nichts { min-height: 100svh; padding: var(--rand); display: flex; flex-direction: column; justify-content: flex-end; }
+.nichts h1 { font-size: clamp(48px, 10vw, 160px); }
+.nichts p { margin-top: 1.2em; max-width: 26em; }
+
+/* Übersicht im Dev-Modus */
+.debug { padding: var(--rand); }
+.debug h1 { font-size: clamp(42px, 6.4vw, 104px); }
+.debug p { margin-top: 1.2em; }
+.debug ul { list-style: none; padding: 0; margin-top: 2em; display: grid; gap: 10px; }
+.debug li a { display: grid; gap: 4px; padding: 22px 24px; text-decoration: none; }
+.debug strong { font: 400 clamp(28px, 3vw, 44px)/1.1 var(--stein); }
+.debug code { font-size: 14px; overflow-wrap: anywhere; }
+.debug p a { color: inherit; }
+.debug a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
