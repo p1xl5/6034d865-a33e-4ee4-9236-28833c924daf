@@ -218,14 +218,14 @@ export const steine = [
       {
         titel: 'Der andere Kevin',
         absaetze: [
-          'Der heilige Kevin von Glendalough hielt der Legende nach einer Amsel die Hand hin, bis sie darin fertig gebrütet hatte. Der Name gilt bei Vögeln seitdem als erste Adresse.',
+          'Der heilige Kevin von Glendalough hielt der Legende nach einer Amsel die Hand hin, bis sie darin fertig gebrütet hatte. Der Name gilt bei unseren gefiederten Freunden seitdem als erste Adresse.',
           'Auch auf diesem Stein dürften schon Amseln gesessen haben. Bewertungen liegen uns nicht vor, aber es kamen immer wieder welche.',
         ],
       },
     ],
     daten: [
       ['Format', '17 × 12 × 5 cm'],
-      ['Seiten', '2, beide bespielbar'],
+      ['Seiten', '2, beide gleich hochwertig'],
       ['Umdrehungen', 'nach Wunsch, von Hand'],
       ['Klang', 'beim Abstellen satt'],
       ['Steinbesatz', 'Quarz, unregelmäßig gefasst'],
